@@ -1,0 +1,15 @@
+# ==============================================================================
+# DevCode - Hardening SSH (Políticas de Seguridad en /etc/ssh/sshd_config)
+# ==============================================================================
+
+# Deshabilitar el inicio de sesión remoto como root (Obliga uso de cuentas nominales + sudo)
+PermitRootLogin no
+
+# Deshabilitar autenticación basada en contraseñas (Obliga uso de llaves SSH)
+PasswordAuthentication no
+
+# Restringir el acceso por SSH únicamente a los usuarios autorizados del proyecto
+AllowUsers administrador desarrollador tester
+
+# Comando para aplicar los cambios tras editar /etc/ssh/sshd_config:
+# sudo systemctl restart sshd
